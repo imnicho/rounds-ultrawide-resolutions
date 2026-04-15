@@ -1,0 +1,9 @@
+{
+    "name": "Ultrawide_Resolutions",
+    "version_number": "1.0.0",
+    "website_url": "https://github.com/imnicho/rounds-ultrawide-resolutions",
+    "description": "Adds ultrawide, super ultrawide, and custom resolution support to ROUNDS with an in-game picker overlay.",
+    "dependencies": [
+        "BepInEx-BepInExPack_ROUNDS-5.4.1100"
+    ]
+}

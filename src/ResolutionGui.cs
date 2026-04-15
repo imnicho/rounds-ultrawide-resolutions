@@ -11,7 +11,7 @@ namespace UltrawideResolutions
         private static string customW = "";
         private static string customH = "";
         private static bool initialized = false;
-private static int selectedFullScreen = 1;
+        private static int selectedFullScreen = 1;
         private static Resolution[] cachedResolutions;
 
         private static readonly string[] fullScreenLabels = new string[]

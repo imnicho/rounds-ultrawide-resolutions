@@ -2,3 +2,5 @@ packages/
 stubs/*.dll
 *.dll
 !lib/Assembly-CSharp.dll
+.DS_Store
+.claude/
