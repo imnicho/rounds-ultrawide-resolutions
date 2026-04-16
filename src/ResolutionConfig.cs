@@ -9,10 +9,11 @@ namespace UltrawideResolutions
         public static ConfigEntry<int> CustomWidth;
         public static ConfigEntry<int> CustomHeight;
         public static ConfigEntry<bool> ApplyOnLaunch;
-        public static ConfigEntry<int> SavedWidth;
-        public static ConfigEntry<int> SavedHeight;
-        public static ConfigEntry<int> SavedFullScreen;
         public static ConfigEntry<KeyCode> ToggleGuiKey;
+
+        private const string SavedWidthKey = "UltrawideResolutions_SavedWidth";
+        private const string SavedHeightKey = "UltrawideResolutions_SavedHeight";
+        private const string SavedFullScreenKey = "UltrawideResolutions_SavedFullScreen";
 
         public static void Init(ConfigFile config)
         {
@@ -23,22 +24,21 @@ namespace UltrawideResolutions
 
             ApplyOnLaunch = config.Bind("General", "ApplyOnLaunch", true,
                 "Apply saved resolution automatically on game launch.");
-            SavedWidth = config.Bind("General", "SavedWidth", 0,
-                "Last used resolution width (auto-saved).");
-            SavedHeight = config.Bind("General", "SavedHeight", 0,
-                "Last used resolution height (auto-saved).");
-            SavedFullScreen = config.Bind("General", "SavedFullScreen", -1,
-                "Last used fullscreen mode (auto-saved). -1 = use game default.");
 
             ToggleGuiKey = config.Bind("General", "ToggleGuiKey", KeyCode.F8,
                 "Key to toggle the resolution picker overlay.");
         }
 
+        public static int GetSavedWidth() => PlayerPrefs.GetInt(SavedWidthKey, 0);
+        public static int GetSavedHeight() => PlayerPrefs.GetInt(SavedHeightKey, 0);
+        public static int GetSavedFullScreen() => PlayerPrefs.GetInt(SavedFullScreenKey, -1);
+
         public static void SaveResolution(int width, int height, int fullScreen)
         {
-            SavedWidth.Value = width;
-            SavedHeight.Value = height;
-            SavedFullScreen.Value = fullScreen;
+            PlayerPrefs.SetInt(SavedWidthKey, width);
+            PlayerPrefs.SetInt(SavedHeightKey, height);
+            PlayerPrefs.SetInt(SavedFullScreenKey, fullScreen);
+            PlayerPrefs.Save();
         }
     }
 }

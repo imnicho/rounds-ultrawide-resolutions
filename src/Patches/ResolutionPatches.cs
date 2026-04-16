@@ -32,9 +32,9 @@ namespace UltrawideResolutions.Patches
         {
             if (!ResolutionConfig.ApplyOnLaunch.Value) return;
 
-            int savedW = ResolutionConfig.SavedWidth.Value;
-            int savedH = ResolutionConfig.SavedHeight.Value;
-            int savedFS = ResolutionConfig.SavedFullScreen.Value;
+            int savedW = ResolutionConfig.GetSavedWidth();
+            int savedH = ResolutionConfig.GetSavedHeight();
+            int savedFS = ResolutionConfig.GetSavedFullScreen();
 
             if (savedW <= 0 || savedH <= 0) return;
 
