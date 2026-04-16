@@ -48,6 +48,6 @@ namespace UltrawideResolutions
     {
         public const string GUID = "com.nicho.rounds.ultrawideresolutions";
         public const string NAME = "Ultrawide Resolutions";
-        public const string VERSION = "1.0.0";
+        public const string VERSION = "1.1.0";
     }
 }
